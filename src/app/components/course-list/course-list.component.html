@@ -1,0 +1,15 @@
+<div class="course-list">
+  <h2>Cursos Disponibles</h2>
+  @for (course of courses(); track course.id) {
+    <div class="course-item">
+      <h4>{{ course.name }}</h4>
+      <p>Duración: {{ course.duration }} hrs | Nivel: {{ course.level }} | Cuatri: {{ course.cuatrimestre }}</p>
+      <div>
+        <button (click)="edit.emit(course)">Editar</button>
+        <button (click)="remove.emit(course.id)" class="remove-btn">Eliminar</button>
+      </div>
+    </div>
+  } @empty {
+    <p>No hay cursos disponibles. ¡Crea uno nuevo!</p>
+  }
+</div>

@@ -1,0 +1,30 @@
+<form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="course-form">
+  <h3>
+    @if (courseToEdit()) {
+      Editar Curso
+    } @else {
+      Crear Nuevo Curso
+    }
+  </h3>
+
+  <input type="text" formControlName="name" placeholder="Nombre del curso" />
+  <input type="number" formControlName="duration" placeholder="Duración (horas)" />
+  <input type="number" formControlName="cuatrimestre" placeholder="Cuatrimestre" />
+
+  <select formControlName="level">
+    @for (level of levels; track level) {
+      <option [value]="level">{{ level }}</option>
+    }
+  </select>
+
+  <div class="actions">
+    <button type="submit" [disabled]="courseForm.invalid">
+      @if (courseToEdit()) {
+        Actualizar
+      } @else {
+        Crear
+      }
+    </button>
+    <button type="button" (click)="onCancel()">Cancelar</button>
+  </div>
+</form>

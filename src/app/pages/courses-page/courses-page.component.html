@@ -1,0 +1,25 @@
+<div class="container">
+  <header>
+    <h1>EduUTVT - Gestión de Cursos</h1>
+    <p>Total de cursos: {{ totalCourses() }}</p>
+    @if (!showForm()) {
+      <button (click)="onAdd()">+ Crear Nuevo Curso</button>
+    }
+  </header>
+
+  <main>
+    @if (showForm()) {
+      <app-course-form 
+        [courseToEdit]="selectedCourse()" 
+        (save)="onSave($event)" 
+        (cancel)="onCancel()"
+      />
+    } @else {
+      <app-course-list 
+        [courses]="courses()" 
+        (edit)="onEdit($event)" 
+        (remove)="onRemove($event)"
+      />
+    }
+  </main>
+</div>
